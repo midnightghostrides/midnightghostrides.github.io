@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight Ghost · AI Workflow Designer</title>
+<meta name="description" content="Midnight Ghost: AI workflow design, brand systems and creator ops. A bilingual night-ride brand, client websites, video assets and an AI video lab.">
+<meta property="og:title" content="Midnight Ghost · AI Workflow Designer">
+<meta property="og:description" content="AI workflow design, brand systems and creator ops, in English and French.">
+<meta property="og:image" content="https://xjrjx.github.io/cards/site-en.jpg">
+<meta name="theme-color" content="#0b0a1c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Midnight Ghost inks: night, ghost, lilac, moon. */
+  :root {
+    --night:#0b0a1c; --pit:#12102a; --edge:#26224f; --smoke:#5d5a85; --mute:#a9a6c9; --ghost:#ecebf7;
+    --lilac:#9d8cff; --deep:#6b5fd6; --moon:#f2dfa4;
+    --cut:"Fraunces", Georgia, serif; --plain:"Inter", system-ui, sans-serif; --code:"JetBrains Mono", ui-monospace, Consolas, monospace;
+    color-scheme: dark;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { background:var(--night); }
+  body { background:var(--night); color:var(--ghost); font:300 17px/1.6 var(--plain); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  #gl { position:fixed; inset:0; width:100%; height:100%; z-index:0; display:block; }
+  main, header, footer { position:relative; z-index:2; }
+  .mono { font:500 11px var(--code); letter-spacing:.18em; text-transform:uppercase; }
+
+  header { position:fixed; top:22px; left:0; right:0; z-index:20; display:flex; align-items:center; justify-content:space-between; padding:0 36px; pointer-events:none; }
+  header > * { pointer-events:auto; }
+  .mark { display:flex; align-items:center; gap:12px; font:600 21px var(--cut); letter-spacing:-.01em; }
+  .mark svg { width:30px; height:30px; }
+  .mark small { font:500 10px var(--code); letter-spacing:.24em; color:var(--mute); }
+  .links { display:flex; gap:2px; padding:5px; border:1px solid var(--edge); border-radius:999px; background:rgba(11,10,28,.78); backdrop-filter:blur(10px); }
+  .links a { font:500 11px var(--code); letter-spacing:.14em; text-transform:uppercase; color:var(--mute); padding:9px 14px; border-radius:999px; transition:color .3s, background .3s; }
+  .links a:hover, .links a.on { color:var(--ghost); background:rgba(157,140,255,.12); }
+  .btn { display:inline-flex; align-items:center; gap:10px; height:46px; padding:0 22px; border-radius:999px; background:var(--ghost); color:var(--night); font:600 14px var(--plain); letter-spacing:.01em; transition:background .3s, color .3s, box-shadow .3s; }
+  .btn:hover { background:var(--lilac); color:var(--night); box-shadow:0 0 0 6px rgba(157,140,255,.2); }
+  .ghostlink { color:var(--mute); border-bottom:1px solid rgba(236,235,247,.26); padding-bottom:2px; font-weight:400; transition:color .3s, border-color .3s; }
+  .ghostlink:hover { color:var(--ghost); border-color:var(--moon); }
+
+  section { position:relative; min-height:100vh; padding:140px 36px 100px; display:flex; align-items:center; }
+  .wrap { width:100%; max-width:1280px; margin:0 auto; }
+  .kick { color:var(--moon); display:flex; align-items:center; gap:10px; }
+  .kick::before { content:""; width:18px; height:1px; background:var(--moon); }
+  h1, h2 { font-family:var(--cut); font-weight:500; letter-spacing:-.018em; font-variation-settings:"opsz" 88; }
+  h1 { font-size:clamp(50px, 6.6vw, 104px); line-height:.94; margin-top:26px; }
+  h2 { font-size:clamp(42px, 5.4vw, 80px); line-height:.98; }
+  h1 em, h2 em { font-style:italic; font-weight:400; color:var(--lilac); font-variation-settings:"opsz" 88, "WONK" 1; }
+  .lede { max-width:520px; margin-top:28px; color:var(--mute); font-size:18px; }
+  .row { display:flex; align-items:center; gap:28px; margin-top:40px; flex-wrap:wrap; }
+
+  .hero .copy { max-width:720px; }
+  .hero .meta { position:absolute; left:36px; right:36px; bottom:34px; display:flex; justify-content:space-between; color:var(--smoke); }
+
+  .ask .wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 60px; align-items:center; }
+  .ask .copy, .console { grid-column:2; }
+  .console { margin-top:44px; max-width:560px; }
+  .q { display:flex; align-items:center; gap:14px; height:60px; padding:0 8px 0 22px; border:1px solid var(--edge); border-radius:14px; background:rgba(18,16,42,.88); font-size:16px; }
+  .q .t { flex:1; white-space:nowrap; overflow:hidden; }
+  .caret { display:inline-block; width:1px; height:20px; background:var(--ghost); vertical-align:middle; margin-left:2px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .go { width:42px; height:42px; border-radius:10px; background:var(--lilac); color:var(--night); display:grid; place-items:center; flex:none; }
+  .a { margin-top:22px; padding:0 2px; min-height:200px; }
+  .a p { color:var(--mute); font-size:16px; opacity:0; transform:translateY(8px); transition:opacity .6s, transform .6s; }
+  .a p.in { opacity:1; transform:none; }
+  .a p + p { margin-top:12px; }
+  .cite { display:inline-block; font:500 10px var(--code); color:var(--night); background:var(--moon); border-radius:4px; padding:1px 6px; margin-left:4px; vertical-align:2px; }
+  .src { display:flex; gap:8px; flex-wrap:wrap; margin-top:18px; }
+  .src a { font:500 11px var(--code); letter-spacing:.06em; color:var(--mute); border:1px solid var(--edge); border-radius:999px; padding:6px 12px; transition:color .3s, border-color .3s; }
+  .src a:hover { color:var(--ghost); border-color:var(--lilac); }
+
+  .families { display:block; }
+  .families .head { max-width:640px; }
+  .list { margin-top:70px; border-top:1px solid var(--edge); }
+  .list li { list-style:none; border-bottom:1px solid var(--edge); }
+  .list a { display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding:22px 0; font:500 clamp(32px, 4.8vw, 70px)/1 var(--cut); letter-spacing:-.02em; color:#25224a; transition:color .5s; }
+  .list li.lit a { color:var(--ghost); }
+  .list li.lit a:hover { color:var(--lilac); }
+  .list small { font:500 11px var(--code); letter-spacing:.18em; color:var(--mute); text-transform:uppercase; white-space:nowrap; }
+
+  .proof .wrap { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:40px; }
+  .proof h2 { grid-column:1 / -1; margin-bottom:40px; }
+  .stat b { display:block; font:500 clamp(60px, 8vw, 112px)/.9 var(--cut); letter-spacing:-.03em; font-variant-numeric:tabular-nums; color:var(--ghost); }
+  .stat p { margin-top:18px; color:var(--mute); max-width:280px; }
+
+  .fam { display:block; min-height:auto; padding:120px 36px 40px; }
+  .fam .head { max-width:760px; margin-bottom:40px; }
+  .sub { font:500 11px var(--code); letter-spacing:.18em; text-transform:uppercase; color:var(--mute); margin:48px 0 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 360px), 1fr)); border-top:1px solid var(--edge); border-left:1px solid var(--edge); }
+  .grid.tall { grid-template-columns:repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+  .grid.sq { grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .card { display:flex; flex-direction:column; border-right:1px solid var(--edge); border-bottom:1px solid var(--edge); background:rgba(18,16,42,.84); transition:background .35s; }
+  .card:hover { background:rgba(107,95,214,.16); }
+  .shot { display:block; aspect-ratio:16/9; overflow:hidden; border-bottom:1px solid var(--edge); background:var(--night); }
+  .tall .shot { aspect-ratio:9/16; }
+  .sq .shot { aspect-ratio:1/1; }
+  .shot img { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.9); transition:transform .7s cubic-bezier(.16,1,.3,1), filter .5s; }
+  .card:hover .shot img { transform:scale(1.035); filter:none; }
+  .body { padding:20px 20px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .body h3 { font:500 24px/1.1 var(--cut); letter-spacing:-.01em; }
+  .tall .body h3 { font-size:20px; }
+  .body p { color:var(--mute); font-size:15px; flex:1; }
+  .meta { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:8px; }
+  .live { height:20px; }
+  .chip { font:500 11px var(--code); letter-spacing:.06em; color:var(--mute); border:1px solid var(--edge); padding:4px 9px; transition:color .3s, border-color .3s; }
+  .chip:hover { color:var(--ghost); border-color:var(--lilac); }
+  .tag { font:500 10px var(--code); letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:999px; }
+  .tag.use { color:var(--night); background:var(--moon); }
+  .tag.try { color:var(--lilac); border:1px solid var(--deep); }
+  .oss { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); border-top:1px solid var(--edge); border-left:1px solid var(--edge); }
+  .oss li > * { display:flex; flex-direction:column; gap:6px; height:100%; padding:18px 20px; border-right:1px solid var(--edge); border-bottom:1px solid var(--edge); background:rgba(18,16,42,.84); transition:background .35s; }
+  .oss li > a:hover { background:rgba(107,95,214,.16); }
+  .oss b { font:500 13px var(--code); letter-spacing:.04em; color:var(--ghost); display:flex; justify-content:space-between; gap:10px; align-items:center; }
+  .oss span { color:var(--mute); font-size:14px; }
+  .note { color:var(--smoke); font-size:13px; margin-top:14px; }
+
+  .gh { display:block; min-height:auto; padding:120px 36px 40px; }
+  .stats-cards { display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start; }
+  .stats-cards img { max-width:100%; height:auto; border:1px solid var(--edge); }
+  .city { display:block; width:100%; margin-top:24px; border:1px solid var(--edge); }
+
+  .final { text-align:center; }
+  .final .wrap { max-width:900px; }
+  .final .lede { margin:28px auto 0; }
+  .final .row { justify-content:center; }
+
+  footer { padding:34px 36px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; border-top:1px solid var(--edge); background:var(--night); color:var(--smoke); }
+  footer nav { display:flex; gap:22px; flex-wrap:wrap; } footer a:hover { color:var(--ghost); }
+
+  .rise { opacity:0; transform:translateY(30px); }
+  @media (max-width: 900px) {
+    header { padding:0 18px; top:14px; } .links { display:none; } .btn { height:42px; padding:0 18px; font-size:13px; }
+    section, .fam, .gh { padding-left:18px; padding-right:18px; }
+    .hero { align-items:flex-end; } .hero .meta { display:none; }
+    .ask .wrap { grid-template-columns:1fr; } .ask .copy, .console { grid-column:1; }
+    .proof .wrap { grid-template-columns:1fr; }
+    .list a { font-size:32px; } .list small { display:none; }
+    footer { padding:28px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rise { opacity:1; transform:none; } .caret { animation:none; } }
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header>
+  <a class="mark" href="#top" aria-label="Midnight Ghost home">
+    <svg viewBox="0 0 220 220" aria-hidden="true"><g transform="translate(10,20)"><circle cx="58" cy="150" r="28" fill="none" stroke="#9d8cff" stroke-width="9"/><circle cx="152" cy="150" r="28" fill="none" stroke="#9d8cff" stroke-width="9"/><path d="M58 150 L102 150 L88 106 Z M88 106 L140 108 L102 150 M140 108 L152 150" fill="none" stroke="#9d8cff" stroke-width="8" stroke-linejoin="round"/><path d="M73 64 A26 26 0 0 1 125 60 C127 80 119 95 104 102 L94 104 Q84 110 75 103 Q66 96 56 103 Q46 109 36 97 C50 92 64 86 73 64 Z" fill="#ecebf7"/><ellipse cx="103" cy="60" rx="4.5" ry="7.5" fill="#12102a"/><ellipse cx="116" cy="60" rx="4.5" ry="7.5" fill="#12102a"/></g></svg>
+    Midnight Ghost <small>AI · BRAND · VIDEO</small>
+  </a>
+  <nav class="links" aria-label="Primary">
+    <a href="#ask">Ask</a><a href="#families">Work</a><a href="#proof">Numbers</a><a href="#lab">AI lab</a><a href="#activity">GitHub</a>
+  </nav>
+  <a class="btn" href="https://midnight-ghost.vercel.app/#contact">Get in touch</a>
+</header>
+
+<main id="top">
+  <section class="hero" data-scene="0">
+    <div class="wrap"><div class="copy">
+      <p class="mono kick rise">Midnight Ghost · Fantôme de Minuit · EN / FR</p>
+      <h1 class="rise">I direct the AI that <em>builds the brand.</em></h1>
+      <p class="lede rise">AI workflow design, brand systems and video assets: a path that started with C and C++ and now runs through AI agents, with a human review at every step that touches a real account.</p>
+      <div class="row rise"><a class="btn" href="https://midnight-ghost.vercel.app/#contact">Get in touch</a><a class="ghostlink" href="#families">See the work</a></div>
+    </div></div>
+    <div class="meta mono"><span>Move your cursor through the ride</span><span>Scroll ↓</span></div>
+  </section>
+
+  <section class="ask" id="ask" data-scene="1">
+    <div class="wrap">
+      <div class="copy">
+        <p class="mono kick rise">Ask</p>
+        <h2 class="rise">Ask what I do. <em>Every answer links to the real thing.</em></h2>
+      </div>
+      <div class="console rise">
+        <div class="q"><span class="t"><span id="qt"></span><span class="caret"></span></span><span class="go" aria-hidden="true">↑</span></div>
+        <div class="a" id="ans" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="families" id="families" data-scene="2">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono kick rise">The work</p>
+        <h2 class="rise">One ghost, <em>four kinds of work.</em></h2>
+      </div>
+      <ul class="list">
+        <li><a href="#brand">Midnight Ghost <small>4 pieces</small></a></li>
+        <li><a href="#clients">Client work <small>1 site · 2 views</small></a></li>
+        <li><a href="#video">Video &amp; AI creative <small>9 assets</small></a></li>
+        <li><a href="#lab">AI video lab <small>7 tools</small></a></li>
+        <li><a href="#experience">Experience <small>8 roles</small></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="proof" id="proof" data-scene="3">
+    <div class="wrap">
+      <h2 class="rise">Shipped, <em>not slides.</em></h2>
+      <div class="stat rise"><b data-n="2">0</b><p>YouTube channels, one per language, branded and set up end to end.</p></div>
+      <div class="stat rise"><b data-n="7">0</b><p>languages on Pain et Pinot, a live restaurant site in Nice.</p></div>
+      <div class="stat rise"><b data-n="15" data-s="+">0</b><p>years of hands-on IT before the AI layer: networks, servers, game backends.</p></div>
+    </div>
+  </section>
+
+  <section class="fam" id="brand" data-scene="4">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono kick rise">01 · Midnight Ghost</p>
+        <h2 class="rise">A night-ride brand <em>in two languages.</em></h2>
+        <p class="lede rise">A ghost on a bicycle rides from one place to another after dark. One brief, two channels, one portfolio site, all produced with an AI agent working through code, Canva and YouTube Studio.</p>
+      </div>
+      <div class="grid">
+        <article class="card rise"><a class="shot" href="https://midnight-ghost.vercel.app"><img src="cards/site-en.jpg" alt="Midnight Ghost portfolio site" loading="lazy"></a><div class="body"><h3><a href="https://midnight-ghost.vercel.app">Portfolio site</a></h3><p>Skills pathway, the C++ to AI story, AI roles, case study and experience. Built for people and for AI crawlers.</p><div class="meta"><img class="live" alt="status" src="https://img.shields.io/website?url=https%3A%2F%2Fmidnight-ghost.vercel.app&label=midnight-ghost.vercel.app&up_message=live&up_color=9d8cff&down_message=offline&style=flat-square&labelColor=12102a"><a class="chip" href="https://github.com/xJRJx/midnight-ghost">GitHub · midnight-ghost</a></div></div></article>
+        <article class="card rise"><a class="shot" href="https://midnight-ghost.vercel.app/fr/"><img src="cards/site-fr.jpg" alt="Midnight Ghost, version française" loading="lazy"></a><div class="body"><h3><a href="https://midnight-ghost.vercel.app/fr/">Version française</a></h3><p>The same portfolio in French, with hreflang links and its own share image.</p><div class="meta"><img class="live" alt="status" src="https://img.shields.io/website?url=https%3A%2F%2Fmidnight-ghost.vercel.app%2Ffr%2F&label=%2Ffr%2F&up_message=live&up_color=9d8cff&down_message=offline&style=flat-square&labelColor=12102a"></div></div></article>
+        <article class="card rise"><a class="shot" href="https://www.youtube.com/@midnightghostrides"><img src="cards/youtube-en.jpg" alt="Midnight Ghost YouTube banner" loading="lazy"></a><div class="body"><h3><a href="https://www.youtube.com/@midnightghostrides">Midnight Ghost</a></h3><p>YouTube, English. Night rides from A to B: banner, avatar, watermark, keywords and upload defaults set.</p><div class="meta"><a class="chip" href="https://www.youtube.com/@midnightghostrides">@midnightghostrides</a></div></div></article>
+        <article class="card rise"><a class="shot" href="https://www.youtube.com/@fantomedeminuitvelo"><img src="cards/youtube-fr.jpg" alt="Fantôme de Minuit YouTube banner" loading="lazy"></a><div class="body"><h3><a href="https://www.youtube.com/@fantomedeminuitvelo">Fantôme de Minuit</a></h3><p>YouTube, français. The French twin channel, cross-linked with the English one.</p><div class="meta"><a class="chip" href="https://www.youtube.com/@fantomedeminuitvelo">@fantomedeminuitvelo</a></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fam" id="clients" data-scene="4">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono kick rise">02 · Client work</p>
+        <h2 class="rise">Built for a real business, <em>end to end.</em></h2>
+      </div>
+      <div class="grid">
+        <article class="card rise"><a class="shot" href="https://painetpinot.fr"><img src="cards/painetpinot-home.jpg" alt="Pain et Pinot home page" loading="lazy"></a><div class="body"><h3><a href="https://painetpinot.fr">Pain et Pinot</a></h3><p>A Georgian restaurant in Nice. A full site in seven languages: story, wine cellar, table booking form and FAQ, built with Next.js and TypeScript.</p><div class="meta"><img class="live" alt="status" src="https://img.shields.io/website?url=https%3A%2F%2Fpainetpinot.fr&label=painetpinot.fr&up_message=live&up_color=9d8cff&down_message=offline&style=flat-square&labelColor=12102a"><span class="chip">FR EN IT RU ES JA ZH</span></div></div></article>
+        <article class="card rise"><a class="shot" href="https://painetpinot.fr/menu"><img src="cards/painetpinot-menu.jpg" alt="Pain et Pinot menu" loading="lazy"></a><div class="body"><h3><a href="https://painetpinot.fr/menu">La carte</a></h3><p>Every dish with photo, price and the 14 EU allergens. Installable as an app that works offline, and readable by AI assistants through llms.txt.</p><div class="meta"><img class="live" alt="status" src="https://img.shields.io/website?url=https%3A%2F%2Fpainetpinot.fr%2Fmenu&label=%2Fmenu&up_message=live&up_color=9d8cff&down_message=offline&style=flat-square&labelColor=12102a"><span class="chip">Next.js · PWA</span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fam" id="video" data-scene="4">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono kick rise">03 · Video &amp; AI creative</p>
+        <h2 class="rise">Everything around <em>the footage.</em></h2>
+        <p class="lede rise">Covers, thumbnails, direction overlays, end screens and the mark itself: generated from code or built as templates, in English and French.</p>
+      </div>
+      <p class="sub rise">Landscape · YouTube</p>
+      <div class="grid">
+        <article class="card rise"><span class="shot"><img src="cards/thumbnail-en.jpg" alt="YouTube thumbnail template" loading="lazy"></span><div class="body"><h3>Thumbnail template</h3><p>Canva template: ride number, route and rider, ready for any photo.</p></div></article>
+        <article class="card rise"><span class="shot"><img src="cards/endscreen-en.jpg" alt="YouTube end screen" loading="lazy"></span><div class="body"><h3>End screen</h3><p>1920×1080 with safe zones for the subscribe and next-video elements.</p></div></article>
+      </div>
+      <p class="sub rise">Vertical · Shorts and TikTok</p>
+      <div class="grid tall">
+        <article class="card rise"><span class="shot"><img src="cards/cover-en.jpg" alt="Vertical cover, English" loading="lazy"></span><div class="body"><h3>Cover · EN</h3><p>1080×1920 cover template.</p></div></article>
+        <article class="card rise"><span class="shot"><img src="cards/cover-fr.jpg" alt="Vertical cover, French" loading="lazy"></span><div class="body"><h3>Cover · FR</h3><p>Same template, French copy.</p></div></article>
+        <article class="card rise"><span class="shot"><img src="cards/overlay-en-left.jpg" alt="Turn left overlay on footage" loading="lazy"></span><div class="body"><h3>Overlay · EN</h3><p>Transparent direction overlay on night footage.</p></div></article>
+        <article class="card rise"><span class="shot"><img src="cards/overlay-fr-arrived.jpg" alt="Arrived overlay in French" loading="lazy"></span><div class="body"><h3>Overlay · FR</h3><p>“Arrivé.” closing card.</p></div></article>
+      </div>
+      <p class="sub rise">Sketches · how the mark evolved</p>
+      <div class="grid sq">
+        <article class="card rise"><span class="shot"><img src="cards/mark-v1.jpg" alt="First ghost mark" loading="lazy"></span><div class="body"><h3>v1 · Ghost under the moon</h3><p>First idea: a ghost and a crescent.</p></div></article>
+        <article class="card rise"><span class="shot"><img src="cards/mark-v2.jpg" alt="Rider mark" loading="lazy"></span><div class="body"><h3>v2 · The rider</h3><p>The ghost gets a bike and a headlight: the channel is about the ride.</p></div></article>
+        <article class="card rise"><span class="shot"><img src="cards/mark-avatar.jpg" alt="Channel avatar" loading="lazy"></span><div class="body"><h3>v2 · Avatar</h3><p>Circle-safe version for YouTube and TikTok.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fam" id="lab" data-scene="4">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono kick rise">04 · AI video lab</p>
+        <h2 class="rise">The generators <em>in the toolkit.</em></h2>
+        <p class="lede rise">For intros, b-roll, stills and voice. The first AI-made ride sequences are in progress and will land here with Ride 001.</p>
+      </div>
+      <ul class="oss rise">
+        <li><a href="https://higgsfield.ai"><b>Higgsfield <span class="tag try">Exploring</span></b><span>Cinematic camera moves and video models in one studio</span></a></li>
+        <li><a href="https://klingai.com"><b>Kling · Runway · Luma <span class="tag try">Exploring</span></b><span>Image-to-video and text-to-video shots, b-roll</span></a></li>
+        <li><a href="https://openai.com/sora"><b>Sora · Veo <span class="tag try">Exploring</span></b><span>Longer, more realistic generated scenes</span></a></li>
+        <li><a href="https://www.midjourney.com"><b>Midjourney <span class="tag try">Exploring</span></b><span>Concept stills and mood frames</span></a></li>
+        <li><a href="https://www.capcut.com"><b>CapCut <span class="tag try">Exploring</span></b><span>Editing, captions, vertical cuts</span></a></li>
+        <li><a href="https://elevenlabs.io"><b>ElevenLabs <span class="tag try">Exploring</span></b><span>Voice and sound in English and French</span></a></li>
+        <li><a href="https://www.canva.com"><b>Canva <span class="tag use">In use</span></b><span>Thumbnails, covers and avatar templates</span></a></li>
+        <li><a href="https://claude.ai"><b>Claude + MCP <span class="tag use">In use</span></b><span>The agent that builds: code, Canva, YouTube Studio, this site</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fam" id="experience" data-scene="4">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono kick rise">05 · Experience</p>
+        <h2 class="rise">Hands-on IT <em>before the AI layer.</em></h2>
+        <p class="lede rise">More than fifteen years. Roles are described by the work done.</p>
+      </div>
+      <ul class="oss rise">
+        <li><div><b>AI Workflow Designer</b><span>Directs AI agents to design, build and publish a two-language brand, with human review at every account step.</span></div></li>
+        <li><div><b>Contributor · Grand Theft Auto VI</b><span>Listed in the game's official credits.</span></div></li>
+        <li><div><b>Project Development Manager</b><span>Built, scripted and ran FiveM (GTA V) roleplay servers end to end.</span></div></li>
+        <li><div><b>Assistant Manager · systems integration</b><span>CCTV, home automation, data and voice systems and web projects; supervised teams.</span></div></li>
+        <li><div><b>IT Operations Manager</b><span>Cat5/Cat6 and fibre, LAN/WLAN, patch panels, IP cameras, access control, intercoms.</span></div></li>
+        <li><div><b>Monitoring Specialist</b><span>Network and security monitoring, monitor walls.</span></div></li>
+        <li><div><b>IT System Administrator</b><span>Servers and IIS, IT policy, requirements and budgets.</span></div></li>
+        <li><div><b>Freelance Graphic Designer</b><span>Print and digital layouts in Photoshop, Illustrator and InDesign.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="gh" id="activity" data-scene="4">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:40px">
+        <p class="mono kick rise">GitHub</p>
+        <h2 class="rise">The ride <em>so far.</em></h2>
+      </div>
+      <div class="stats-cards rise">
+        <img src="https://raw.githubusercontent.com/xJRJx/xJRJx/main/assets/generated/stats.svg" alt="GitHub stats" loading="lazy" height="195">
+        <img src="https://raw.githubusercontent.com/xJRJx/xJRJx/main/assets/generated/top-langs.svg" alt="Top languages" loading="lazy" height="195">
+      </div>
+      <img class="city rise" src="https://raw.githubusercontent.com/xJRJx/xJRJx/main/profile-3d-contrib/profile-night-view.svg" alt="3D contribution city" loading="lazy">
+      <p class="note">The cards and the city rebuild every day from the profile repository.</p>
+    </div>
+  </section>
+
+  <section class="final" data-scene="5">
+    <div class="wrap">
+      <h2 class="rise">Have something <em>to build?</em></h2>
+      <p class="lede rise">AI workflow projects, brand work, video assets, job offers or collaborations, in English or French. Replies come by email, usually within a few days.</p>
+      <div class="row rise"><a class="btn" href="https://midnight-ghost.vercel.app/#contact">Get in touch</a><a class="ghostlink" href="https://github.com/xJRJx">GitHub profile</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="mono">
+  <span>© Midnight Ghost · Fantôme de Minuit</span>
+  <nav><a href="https://midnight-ghost.vercel.app">Portfolio</a><a href="https://github.com/xJRJx">GitHub</a><a href="https://www.youtube.com/@midnightghostrides">YouTube EN</a><a href="https://www.youtube.com/@fantomedeminuitvelo">YouTube FR</a></nav>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+gsap.registerPlugin(ScrollTrigger);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobile = innerWidth < 900;
+
+/* ---------- The rider: the Midnight Ghost mark, sampled into particles ---------- */
+// Scene states per section: position, scale, scatter, dim.
+const S = mobile
+  ? [{x:0,y:.95,s:.7,sc:0,dim:1},{x:0,y:1.3,s:.5,sc:0,dim:.5},{x:0,y:0,s:.8,sc:1,dim:.55},{x:0,y:.4,s:.6,sc:0,dim:.3},{x:0,y:.9,s:.6,sc:0,dim:.16},{x:0,y:1,s:.66,sc:0,dim:1}]
+  : [{x:1.6,y:-.1,s:.85,sc:0,dim:1},{x:-1.8,y:0,s:1,sc:0,dim:1},{x:0,y:0,s:1,sc:1,dim:.7},{x:0,y:-.2,s:.85,sc:0,dim:.16},{x:2.5,y:0,s:.7,sc:0,dim:.12},{x:0,y:1.05,s:.72,sc:0,dim:1}];
+const st = { ...S[0] };
+const uniforms = { uTime:{value:0}, uScatter:{value:0}, uPulse:{value:0}, uDim:{value:1}, uMouse:{value:new THREE.Vector2(9,9)}, uAspect:{value:innerWidth/innerHeight}, uSize:{value:0} };
+
+// Draw each part of the mark on a canvas and keep the filled pixels: [points, kind] where kind 0 = ghost, 1 = bike, 2 = light.
+function samplePart(draw, count) {
+  const R = 300, c = document.createElement("canvas"); c.width = c.height = R;
+  const g = c.getContext("2d"); g.scale(R / 220, R / 220); g.translate(10, 20); draw(g);
+  const px = g.getImageData(0, 0, R, R).data, hits = [];
+  for (let y = 0; y < R; y++) for (let x = 0; x < R; x++) if (px[(y * R + x) * 4 + 3] > 120) hits.push([x / R * 220 - 10, y / R * 220 - 20]);
+  return Array.from({ length: count }, () => hits[(Math.random() * hits.length) | 0]);
+}
+const ghostPath = new Path2D("M73 64 A26 26 0 0 1 125 60 C127 80 119 95 104 102 L94 104 Q84 110 75 103 Q66 96 56 103 Q46 109 36 97 C50 92 64 86 73 64 Z");
+const armPath = new Path2D("M114 84 Q128 88 138 96");
+const framePath = new Path2D("M58 150 L102 150 L88 106 Z M88 106 L140 108 L102 150 M140 108 L152 150 M140 108 L136 96 L148 93 M80 103 L96 103");
+const eyes = (g) => { g.globalCompositeOperation = "destination-out"; g.beginPath(); g.ellipse(102, 60, 5.5, 9, 0, 0, 7); g.ellipse(117, 60, 5.5, 9, 0, 0, 7); g.fill(); g.globalCompositeOperation = "source-over"; };
+
+let renderer;
+const canvas = document.getElementById("gl");
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false }); } catch { renderer = null; }
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.75 : 2));
+  renderer.setClearColor(0x0b0a1c, 1);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, .1, 100);
+  camera.position.z = 7;
+  const group = new THREE.Group(); scene.add(group);
+  const N = mobile ? 5000 : 9000, rnd = (a, b) => a + Math.random() * (b - a);
+  const parts = [
+    [samplePart((g) => { g.fillStyle = "#fff"; g.fill(ghostPath); g.lineCap = "round"; g.lineWidth = 9; g.strokeStyle = "#fff"; g.stroke(armPath); eyes(g); }, Math.round(N * .46)), 0],
+    [samplePart((g) => { g.lineWidth = 7; g.strokeStyle = "#fff"; g.beginPath(); g.arc(58, 150, 28, 0, 7); g.stroke(); }, Math.round(N * .14)), 1],
+    [samplePart((g) => { g.lineWidth = 7; g.strokeStyle = "#fff"; g.beginPath(); g.arc(152, 150, 28, 0, 7); g.stroke(); }, Math.round(N * .14)), 2],
+    [samplePart((g) => { g.lineWidth = 6; g.lineCap = g.lineJoin = "round"; g.strokeStyle = "#fff"; g.stroke(framePath); }, Math.round(N * .14)), 3],
+    [samplePart((g) => { g.fillStyle = "#fff"; g.beginPath(); g.moveTo(148, 99); g.lineTo(215, 114); g.lineTo(215, 152); g.closePath(); g.fill(); }, Math.round(N * .12)), 4],
+  ];
+  const INK = { ghost: ["#ecebf7", "#ecebf7", "#c9c6ea", "#ffffff", "#9d8cff"], bike: ["#9d8cff", "#9d8cff", "#6b5fd6", "#c9c6ea", "#f2dfa4"], light: ["#f2dfa4", "#f2dfa4", "#ecebf7"] };
+  const total = parts.reduce((n, [p]) => n + p.length, 0);
+  const pos = new Float32Array(total * 3), far = new Float32Array(total * 3), col = new Float32Array(total * 3), seed = new Float32Array(total * 4), kind = new Float32Array(total);
+  const toWorld = ([x, y]) => [(x - 100) / 62, -(y - 105) / 62];
+  let i = 0;
+  for (const [pts, k] of parts) for (const p of pts) {
+    const [x, y] = toWorld(p);
+    let z = k === 0 ? rnd(-.16, .16) * Math.sqrt(Math.max(0, 1 - ((x - .2) ** 2 + (y - .55) ** 2) / 1.1)) : k === 4 ? rnd(-.12, .12) : rnd(-.05, .05);
+    pos.set([x, y, z], i * 3);
+    const a = rnd(0, Math.PI * 2), b = Math.acos(rnd(-1, 1)), R = rnd(2.5, 8);
+    far.set([R * Math.sin(b) * Math.cos(a) * 1.6, R * Math.cos(b) * .8, R * Math.sin(b) * Math.sin(a) - 1.5], i * 3);
+    const set = k === 0 ? INK.ghost : k === 4 ? INK.light : INK.bike, c = new THREE.Color(set[(Math.random() * set.length) | 0]);
+    col.set([c.r, c.g, c.b], i * 3);
+    seed.set([Math.random(), Math.random(), Math.random(), Math.random()], i * 4);
+    kind[i] = k; i++;
+  }
+  const wheelA = toWorld([58, 150]), wheelB = toWorld([152, 150]);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("aFar", new THREE.BufferAttribute(far, 3));
+  geo.setAttribute("aColor", new THREE.BufferAttribute(col, 3)); geo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 4));
+  geo.setAttribute("aKind", new THREE.BufferAttribute(kind, 1));
+  uniforms.uSize.value = (mobile ? 58 : 70) * renderer.getPixelRatio();
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { ...uniforms, uWheelA:{value:new THREE.Vector2(...wheelA)}, uWheelB:{value:new THREE.Vector2(...wheelB)} },
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `
+      uniform float uTime, uScatter, uPulse, uAspect, uSize; uniform vec2 uMouse, uWheelA, uWheelB;
+      attribute vec3 aFar, aColor; attribute vec4 aSeed; attribute float aKind;
+      varying vec3 vColor; varying float vBright, vStar;
+      vec2 spin(vec2 p, vec2 c, float a) { vec2 d = p - c; float s = sin(a), k = cos(a); return c + vec2(k * d.x - s * d.y, s * d.x + k * d.y); }
+      void main() {
+        vec3 base = position;
+        float w = -uTime * 3.2;
+        if (aKind > .5 && aKind < 1.5) base.xy = spin(base.xy, uWheelA, w);
+        if (aKind > 1.5 && aKind < 2.5) base.xy = spin(base.xy, uWheelB, w);
+        if (aKind < .5) base.y += .035 * sin(uTime * 5.2);
+        if (aKind > 3.5) base.x += .05 * aSeed.y * sin(uTime * 2. + aSeed.z * 20.);
+        float k = smoothstep(aSeed.x * .4, .6 + aSeed.x * .4, uScatter);
+        vec3 p = mix(base, aFar, k);
+        p += .014 * vec3(sin(uTime * 1.3 + aSeed.y * 40.), cos(uTime * 1.1 + aSeed.z * 40.), sin(uTime * .9 + aSeed.w * 40.));
+        vec4 mv = modelViewMatrix * vec4(p, 1.); vec4 clip = projectionMatrix * mv;
+        vec2 d = clip.xy / clip.w - uMouse; d.x *= uAspect; float f = exp(-dot(d, d) * 26.);
+        mv.xy += normalize(d + 1e-4) * f * .3;
+        float wave = uPulse * smoothstep(.16, 0., abs(fract(position.x * .3 - uTime * .55) - .5));
+        float light = aKind > 3.5 ? .45 : 1.;
+        vBright = light * (.75 + .25 * sin(uTime * 2. + aSeed.y * 30.) + f * .9 + wave * 1.3);
+        vColor = aColor; vStar = step(.86, aSeed.w);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = uSize * (.4 + aSeed.y * .6) * (1. + vStar * .9) * (1. + f * .6 + wave * .5) / -mv.z;
+      }`,
+    fragmentShader: `
+      uniform float uDim; varying vec3 vColor; varying float vBright, vStar;
+      void main() {
+        vec2 p = gl_PointCoord * 2. - 1.;
+        float dot_ = smoothstep(.55, .1, length(p));
+        float star = max(smoothstep(.16, 0., abs(p.x)) * smoothstep(1., 0., abs(p.y)), smoothstep(.16, 0., abs(p.y)) * smoothstep(1., 0., abs(p.x)));
+        float a = mix(dot_, max(star, dot_ * .8), vStar);
+        if (a < .02) discard;
+        gl_FragColor = vec4(vColor * vBright, a * uDim * .85);
+      }`,
+  });
+  group.add(new THREE.Points(geo, mat));
+  // Night sky: a few stars and a crescent of dust behind the rider.
+  const dust = new THREE.BufferGeometry(), dn = mobile ? 700 : 1600, dp = new Float32Array(dn * 3);
+  for (let j = 0; j < dn; j++) dp.set([rnd(-12, 12), rnd(-7, 7), rnd(-10, -2)], j * 3);
+  dust.setAttribute("position", new THREE.BufferAttribute(dp, 3));
+  scene.add(new THREE.Points(dust, new THREE.PointsMaterial({ color: 0x8f8cc0, size: .02, transparent: true, opacity: .55 })));
+
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener("pointermove", (e) => { mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = -(e.clientY / innerHeight) * 2 + 1; mat.uniforms.uMouse.value.set(mouse.tx, mouse.ty); });
+  addEventListener("pointerleave", () => mat.uniforms.uMouse.value.set(9, 9));
+  addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false); mat.uniforms.uAspect.value = camera.aspect; });
+  renderer.setSize(innerWidth, innerHeight, false);
+  const clock = new THREE.Clock();
+  uniforms.mat = mat;
+  renderer.setAnimationLoop(() => {
+    if (document.hidden) return;
+    const t = reduce ? 0 : clock.getElapsedTime(), u = mat.uniforms;
+    mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
+    u.uTime.value = t; u.uScatter.value = st.sc; u.uDim.value = st.dim; u.uPulse.value *= .985;
+    group.position.set(st.x, st.y, 0); group.scale.setScalar(st.s);
+    group.rotation.y = Math.sin(t * .2) * .22 + mouse.x * .28; group.rotation.x = .05 - mouse.y * .12;
+    renderer.render(scene, camera);
+  });
+}
+const pulse = () => { if (uniforms.mat) uniforms.mat.uniforms.uPulse.value = 1; };
+function goTo(i) {
+  gsap.to(st, { ...S[i], duration: reduce ? 0 : 2.2, ease: "power3.inOut", overwrite: true });
+}
+document.querySelectorAll("[data-scene]").forEach((sec) =>
+  ScrollTrigger.create({ trigger: sec, start: "top 55%", end: "bottom 45%", onToggle: (t) => {
+    if (!t.isActive) return;
+    goTo(+sec.dataset.scene);
+    document.querySelectorAll(".links a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + sec.id));
+  } }));
+
+/* ---------- Page motion ---------- */
+const lenis = reduce ? null : new Lenis({ lerp: .09 });
+if (lenis) { lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
+  const el = document.querySelector(a.getAttribute("href")); if (!el) return;
+  e.preventDefault(); lenis ? lenis.scrollTo(el, { offset: 0, duration: 1.6 }) : el.scrollIntoView();
+}));
+gsap.to(".hero .rise", { opacity: 1, y: 0, duration: 1.3, stagger: .12, ease: "power3.out", delay: .2 });
+ScrollTrigger.batch("main section:not(.hero) .rise", { start: "top 88%", onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 1.1, stagger: .08, ease: "power3.out" }) });
+document.querySelectorAll(".list li").forEach((li) => ScrollTrigger.create({ trigger: li, start: "top 62%", end: "bottom 38%", toggleClass: "lit" }));
+document.querySelectorAll(".stat b").forEach((b) => {
+  const n = +b.dataset.n, sfx = b.dataset.s || "", o = { v: 0 };
+  ScrollTrigger.create({ trigger: b, start: "top 85%", once: true, onEnter: () => gsap.to(o, { v: n, duration: 1.8, ease: "power2.out", onUpdate: () => (b.textContent = Math.round(o.v) + sfx) }) });
+});
+gsap.to(".hero .copy", { y: -120, opacity: 0, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+
+/* ---------- Ask: a typed question, then an answer with links to the real work ---------- */
+const QA = [
+  { q: "What does an AI Workflow Designer actually do?",
+    a: ["I chain AI agents and tools into pipelines that ship real work, and I review every step that touches a real account.<span class=cite>1</span>",
+        "The case study shows one brief turned into two branded channels and a site.<span class=cite>2</span>"],
+    src: [["Portfolio", "https://midnight-ghost.vercel.app"], ["Case study", "https://midnight-ghost.vercel.app/#case"]] },
+  { q: "Show me a brand you built.",
+    a: ["Midnight Ghost: a ghost on a bicycle, night rides from A to B, in English and French.<span class=cite>1</span><span class=cite>2</span>",
+        "Banners, overlays, covers and end screens were generated from code and Canva templates.<span class=cite>3</span>"],
+    src: [["YouTube EN", "https://www.youtube.com/@midnightghostrides"], ["YouTube FR", "https://www.youtube.com/@fantomedeminuitvelo"], ["Video assets", "#video"]] },
+  { q: "Have you built a website for a real business?",
+    a: ["Pain et Pinot, a Georgian restaurant in Nice: seven languages, a booking form and a wine cellar.<span class=cite>1</span>",
+        "The menu lists every dish with photo, price and allergens, and installs as an app.<span class=cite>2</span>"],
+    src: [["painetpinot.fr", "https://painetpinot.fr"], ["La carte", "https://painetpinot.fr/menu"]] },
+  { q: "Which AI video tools do you use?",
+    a: ["Canva and Claude with MCP tools are in daily use; Higgsfield, Kling, Runway, Sora, Veo and ElevenLabs are in the lab.<span class=cite>1</span>",
+        "The first AI-made ride sequences land with Ride 001.<span class=cite>2</span>"],
+    src: [["AI video lab", "#lab"], ["GitHub profile", "https://github.com/xJRJx"]] },
+];
+const qt = document.getElementById("qt"), ans = document.getElementById("ans"), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function askLoop() {
+  for (let i = 0; ; i = (i + 1) % QA.length) {
+    const { q, a, src } = QA[i];
+    ans.innerHTML = ""; qt.textContent = "";
+    for (const ch of q) { qt.textContent += ch; await wait(reduce ? 0 : 30); }
+    await wait(450); pulse();
+    ans.innerHTML = a.map((h) => `<p>${h}</p>`).join("") + `<div class="src">${src.map(([n, u], k) => `<a href="${u}">[${k + 1}] ${n}</a>`).join("")}</div>`;
+    [...ans.querySelectorAll("p")].forEach((p, n) => setTimeout(() => p.classList.add("in"), 250 + n * 500));
+    await wait(6400);
+  }
+}
+let asking = false;
+new IntersectionObserver((es) => { if (es[0].isIntersecting && !asking) { asking = true; askLoop(); } }, { threshold: .3 }).observe(document.getElementById("ask"));
+</script>
+</body>
+</html>
