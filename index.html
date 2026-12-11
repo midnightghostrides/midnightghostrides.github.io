@@ -113,7 +113,8 @@
   .tag.use { color:var(--night); background:var(--moon); }
   .tag.try { color:var(--lilac); border:1px solid var(--deep); }
   .tag.ready { color:var(--moon); border:1px solid var(--moon); }
-  .labshot { margin:28px 0 8px; } .labshot img, .labshot video { width:100%; max-width:760px; display:block; border-radius:14px; border:1px solid rgba(157,140,255,.35); } .labshot figcaption { margin-top:8px; font-size:12px; opacity:.7; }
+  .labshot { margin:28px 0 8px; } .labshot img, .labshot video { width:100%; max-width:760px; display:block; border-radius:14px; border:1px solid rgba(157,140,255,.35); } .labrow { display:grid; grid-template-columns:minmax(0,0.42fr) minmax(0,1fr); gap:18px; align-items:start; max-width:760px; } .labrow .labshot { margin:0; } @media (max-width:600px){ .labrow { grid-template-columns:1fr 1.6fr; gap:10px; } }
+  .labshot figcaption { margin-top:8px; font-size:12px; opacity:.7; }
   .oss { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); border-top:1px solid var(--edge); border-left:1px solid var(--edge); }
   .oss li > * { display:flex; flex-direction:column; gap:6px; height:100%; padding:18px 20px; border-right:1px solid var(--edge); border-bottom:1px solid var(--edge); background:rgba(18,16,42,.84); transition:background .35s; }
   .oss li > a:hover { background:rgba(107,95,214,.16); }
@@ -272,17 +273,20 @@
       <div class="head">
         <p class="mono kick rise">04 · AI video lab</p>
         <h2 class="rise">The generators <em>in the toolkit.</em></h2>
-        <p class="lede rise">For intros, b-roll, stills and voice. First piece in: a Ride 001 key frame the agent made in Higgsfield, with the channel mascot as the character reference. The first moving test, a 5-second Kling clip from text alone, is below; next the key frame itself gets animated.</p>
-        <figure class="labshot rise"><img src="assets/ride-001-keyframe.jpg" alt="AI key frame for Ride 001: the Midnight Ghost mascot riding a lilac bicycle down a cobblestone street at midnight" loading="lazy"><figcaption class="mono">Ride 001 key frame · Higgsfield · mascot as reference</figcaption></figure>
-        <figure class="labshot rise"><video src="assets/ride-001-intro-test1.mp4" poster="assets/ride-001-intro-test1.jpg" autoplay muted loop playsinline aria-label="Five-second AI test clip: a white cartoon ghost rides a bicycle along a moonlit cobblestone street"></video><figcaption class="mono">Ride 001 intro, test 1 · Kling 4.0 · text-to-video · 5 s</figcaption></figure>
+        <p class="lede rise">For intros, b-roll, stills and voice. The first full set is done: Ride 001, made end to end by the AI agent. Key frames came from Higgsfield, with the channel mascot as the character reference. Kling then animated them into 1080p shots.</p>
+      </div>
+      <figure class="labshot rise"><video src="assets/ride-001-reel.mp4" poster="assets/ride-001-reel.jpg" autoplay muted loop playsinline aria-label="Ride 001 intro: the mascot rides a lilac bicycle down a lamp-lit cobblestone street, then away toward a giant crescent moon"></video><figcaption class="mono">Ride 001 · intro reel · 15 s · Higgsfield key frames, Kling 4.0 motion</figcaption></figure>
+      <div class="labrow rise">
+        <figure class="labshot tall"><video src="assets/ride-001-short.mp4" poster="assets/ride-001-short.jpg" autoplay muted loop playsinline aria-label="Vertical short: the ghost rides toward the camera and waves"></video><figcaption class="mono">Shorts · 9:16</figcaption></figure>
+        <figure class="labshot"><video src="assets/ride-001-bridge.mp4" poster="assets/ride-001-bridge.jpg" autoplay muted loop playsinline aria-label="The ghost on its bicycle on a stone bridge at night"></video><figcaption class="mono">B-roll · the bridge</figcaption></figure>
       </div>
       <ul class="oss rise">
-        <li><a href="https://higgsfield.ai"><b>Higgsfield <span class="tag use">In use</span></b><span>Cinematic camera moves and video models in one studio</span></a></li>
+        <li><a href="https://higgsfield.ai"><b>Higgsfield <span class="tag use">In use</span></b><span>Key frames with the mascot as character reference</span></a></li>
         <li><a href="https://klingai.com"><b>Kling <span class="tag use">In use</span> · Runway · Luma <span class="tag ready">Ready</span></b><span>Image-to-video and text-to-video shots, b-roll</span></a></li>
         <li><a href="https://labs.google/flow"><b>Veo · Google Flow <span class="tag ready">Ready</span></b><span>Longer, more realistic generated scenes</span></a></li>
         <li><a href="https://www.midjourney.com"><b>Midjourney <span class="tag try">Later</span></b><span>Concept stills and mood frames</span></a></li>
         <li><a href="https://www.capcut.com"><b>CapCut <span class="tag ready">Ready</span></b><span>Editing, captions, vertical cuts</span></a></li>
-        <li><a href="https://elevenlabs.io"><b>ElevenLabs <span class="tag ready">Ready</span></b><span>Voice and sound in English and French</span></a></li>
+        <li><a href="https://elevenlabs.io"><b>ElevenLabs <span class="tag ready">Ready</span></b><span>Voice and sound in English and French, commercial licence</span></a></li>
         <li><a href="https://www.canva.com"><b>Canva <span class="tag use">In use</span></b><span>Thumbnails, covers and avatar templates</span></a></li>
         <li><a href="https://claude.ai"><b>Claude + MCP <span class="tag use">In use</span></b><span>The agent that builds: code, Canva, YouTube Studio, this site</span></a></li>
       </ul>
@@ -513,7 +517,7 @@ const QA = [
         "The menu lists every dish with photo, price and allergens, and installs as an app.<span class=cite>2</span>"],
     src: [["painetpinot.fr", "https://painetpinot.fr"], ["La carte", "https://painetpinot.fr/menu"]] },
   { q: "Which AI video tools do you use?",
-    a: ["Canva and Claude with MCP tools are in daily use; Higgsfield is connected to the agent and made the first Ride 001 key frame; Kling, Runway, Luma, Veo, CapCut and ElevenLabs accounts are ready in the lab.<span class=cite>1</span>",
+    a: ["Canva and Claude with MCP tools are in daily use; Higgsfield and Kling are in use: the agent made the Ride 001 intro, a vertical Short and b-roll with them; Runway, Luma, Veo, CapCut and ElevenLabs accounts are ready in the lab.<span class=cite>1</span>",
         "The first AI-made ride sequences land with Ride 001.<span class=cite>2</span>"],
     src: [["AI video lab", "#lab"], ["GitHub profile", "https://github.com/midnightghostrides"]] },
   { q: "What is your IT background?",
