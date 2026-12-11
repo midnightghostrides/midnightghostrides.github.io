@@ -112,6 +112,7 @@
   .tag { font:500 10px var(--code); letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:999px; }
   .tag.use { color:var(--night); background:var(--moon); }
   .tag.try { color:var(--lilac); border:1px solid var(--deep); }
+  .tag.ready { color:var(--moon); border:1px solid var(--moon); }
   .oss { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); border-top:1px solid var(--edge); border-left:1px solid var(--edge); }
   .oss li > * { display:flex; flex-direction:column; gap:6px; height:100%; padding:18px 20px; border-right:1px solid var(--edge); border-bottom:1px solid var(--edge); background:rgba(18,16,42,.84); transition:background .35s; }
   .oss li > a:hover { background:rgba(107,95,214,.16); }
@@ -273,12 +274,12 @@
         <p class="lede rise">For intros, b-roll, stills and voice. The first AI-made ride sequences are in progress and will land here with Ride 001.</p>
       </div>
       <ul class="oss rise">
-        <li><a href="https://higgsfield.ai"><b>Higgsfield <span class="tag try">Exploring</span></b><span>Cinematic camera moves and video models in one studio</span></a></li>
-        <li><a href="https://klingai.com"><b>Kling · Runway · Luma <span class="tag try">Exploring</span></b><span>Image-to-video and text-to-video shots, b-roll</span></a></li>
-        <li><a href="https://openai.com/sora"><b>Sora · Veo <span class="tag try">Exploring</span></b><span>Longer, more realistic generated scenes</span></a></li>
-        <li><a href="https://www.midjourney.com"><b>Midjourney <span class="tag try">Exploring</span></b><span>Concept stills and mood frames</span></a></li>
-        <li><a href="https://www.capcut.com"><b>CapCut <span class="tag try">Exploring</span></b><span>Editing, captions, vertical cuts</span></a></li>
-        <li><a href="https://elevenlabs.io"><b>ElevenLabs <span class="tag try">Exploring</span></b><span>Voice and sound in English and French</span></a></li>
+        <li><a href="https://higgsfield.ai"><b>Higgsfield <span class="tag ready">Connected</span></b><span>Cinematic camera moves and video models in one studio</span></a></li>
+        <li><a href="https://klingai.com"><b>Kling · Runway · Luma <span class="tag ready">Ready</span></b><span>Image-to-video and text-to-video shots, b-roll</span></a></li>
+        <li><a href="https://labs.google/flow"><b>Veo · Google Flow <span class="tag ready">Ready</span></b><span>Longer, more realistic generated scenes</span></a></li>
+        <li><a href="https://www.midjourney.com"><b>Midjourney <span class="tag try">Later</span></b><span>Concept stills and mood frames</span></a></li>
+        <li><a href="https://www.capcut.com"><b>CapCut <span class="tag ready">Ready</span></b><span>Editing, captions, vertical cuts</span></a></li>
+        <li><a href="https://elevenlabs.io"><b>ElevenLabs <span class="tag ready">Ready</span></b><span>Voice and sound in English and French</span></a></li>
         <li><a href="https://www.canva.com"><b>Canva <span class="tag use">In use</span></b><span>Thumbnails, covers and avatar templates</span></a></li>
         <li><a href="https://claude.ai"><b>Claude + MCP <span class="tag use">In use</span></b><span>The agent that builds: code, Canva, YouTube Studio, this site</span></a></li>
       </ul>
@@ -509,7 +510,7 @@ const QA = [
         "The menu lists every dish with photo, price and allergens, and installs as an app.<span class=cite>2</span>"],
     src: [["painetpinot.fr", "https://painetpinot.fr"], ["La carte", "https://painetpinot.fr/menu"]] },
   { q: "Which AI video tools do you use?",
-    a: ["Canva and Claude with MCP tools are in daily use; Higgsfield, Kling, Runway, Sora, Veo and ElevenLabs are in the lab.<span class=cite>1</span>",
+    a: ["Canva and Claude with MCP tools are in daily use; Higgsfield is connected to the agent, and Kling, Runway, Luma, Veo, CapCut and ElevenLabs accounts are ready in the lab.<span class=cite>1</span>",
         "The first AI-made ride sequences land with Ride 001.<span class=cite>2</span>"],
     src: [["AI video lab", "#lab"], ["GitHub profile", "https://github.com/midnightghostrides"]] },
   { q: "What is your IT background?",
