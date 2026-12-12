@@ -115,6 +115,7 @@
   .tag.ready { color:var(--moon); border:1px solid var(--moon); }
   .labshot { margin:28px 0 8px; } .labshot img, .labshot video { width:100%; max-width:760px; display:block; border-radius:14px; border:1px solid rgba(157,140,255,.35); } .labrow { display:grid; grid-template-columns:minmax(0,0.42fr) minmax(0,1fr); gap:18px; align-items:start; max-width:760px; } .labrow .labshot { margin:0; } @media (max-width:600px){ .labrow { grid-template-columns:1fr 1.6fr; gap:10px; } }
   .labshot figcaption { margin-top:8px; font-size:12px; opacity:.7; }
+  .evo { margin:44px 0 8px; max-width:760px; } .evo h3 { margin:0 0 6px; font-size:20px; } .evo > p { opacity:.8; margin:0 0 16px; } .evo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px; } .evo-grid figure { margin:0; } .evo-grid img, .evo-grid video { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; border-radius:10px; border:1px solid rgba(157,140,255,.3); } .evo-grid figcaption { margin-top:6px; font-size:12px; line-height:1.4; opacity:.8; } .evo-grid figcaption b { display:block; opacity:1; color:#f2dfa4; font-weight:600; } .evo .note { font-size:12px; opacity:.65; margin-top:14px; } @media (max-width:600px){ .evo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } }
   .oss { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); border-top:1px solid var(--edge); border-left:1px solid var(--edge); }
   .oss li > * { display:flex; flex-direction:column; gap:6px; height:100%; padding:18px 20px; border-right:1px solid var(--edge); border-bottom:1px solid var(--edge); background:rgba(18,16,42,.84); transition:background .35s; }
   .oss li > a:hover { background:rgba(107,95,214,.16); }
@@ -279,6 +280,20 @@
       <div class="labrow rise">
         <figure class="labshot tall"><video src="assets/ride-001-short.mp4" poster="assets/ride-001-short.jpg" autoplay muted loop playsinline controls aria-label="Vertical short: the ghost rides toward the camera down a lantern-lit lane"></video><figcaption class="mono">Shorts · 9:16</figcaption></figure>
         <figure class="labshot"><video src="assets/ride-001-ride.mp4" poster="assets/ride-001-ride.jpg" autoplay muted loop playsinline controls aria-label="Side tracking shot: the ghost pedals a detailed lilac bicycle along a wet cobblestone street"></video><figcaption class="mono">B-roll · the ride</figcaption></figure>
+      </div>
+      <div class="evo rise">
+        <h3>🌗 How Ride 001 evolved: from a flat logo to a 3D ride</h3>
+        <p>The first version kept the logo flat: a tube-drawn bike with no spokes, pedals or chain, and a ghost floating beside it. The brief was rewritten, every shot regenerated in four variants, the best picked by frame review, and only then animated.</p>
+        <figure class="labshot"><video src="assets/evolution/before-after.mp4" poster="assets/evolution/before-after.jpg" autoplay muted loop playsinline aria-label="Before and after: the flat 2D ghost on a tube-drawn bike, next to the 3D ghost seated on a detailed lilac bicycle with soft shadows"></video><figcaption class="mono">Before · after · the same street shot in v1 and v2</figcaption></figure>
+        <div class="evo-grid">
+          <figure><img src="assets/evolution/1-mascot.jpg" alt="Stage 1: the flat vector mascot" loading="lazy"><figcaption class="mono"><b>1 · Mascot</b>Flat vector logo, the character reference</figcaption></figure>
+          <figure><img src="assets/evolution/2-v1-keyframe.jpg" alt="Stage 2: the flat ghost placed in a night street" loading="lazy"><figcaption class="mono"><b>2 · v1 key frame</b>Higgsfield: logo dropped into a scene, still flat</figcaption></figure>
+          <figure><video src="assets/evolution/3-v1-motion.mp4" poster="assets/evolution/3-v1-motion.jpg" autoplay muted loop playsinline aria-label="Stage 3: the flat ghost glides down the street"></video><figcaption class="mono"><b>3 · v1 motion</b>Kling: it moves, but the bike has no real parts</figcaption></figure>
+          <figure><img src="assets/evolution/4-v2-first-3d.jpg" alt="Stage 4: a real bicycle but the ghost floats above the saddle" loading="lazy"><figcaption class="mono"><b>4 · First 3D pass</b>Nano Banana 3: a real bike, but the ghost floats</figcaption></figure>
+          <figure><img src="assets/evolution/5-v2-keyframe.jpg" alt="Stage 5: the ghost seated on the saddle with soft shadows and headlight beam" loading="lazy"><figcaption class="mono"><b>5 · Refined key frame</b>Seated, contact shadows, volumetric light</figcaption></figure>
+          <figure><video src="assets/evolution/6-v2-motion.mp4" poster="assets/evolution/6-v2-motion.jpg" autoplay muted loop playsinline aria-label="Stage 6: the ghost pedals along a wet cobblestone street"></video><figcaption class="mono"><b>6 · v2 motion</b>Kling 4.0: pedalling, spinning spokes, moving shadows</figcaption></figure>
+        </div>
+        <p class="note">28 key frames and 5 clips for one 18-second reel.</p>
       </div>
       <ul class="oss rise">
         <li><a href="https://higgsfield.ai"><b>Higgsfield <span class="tag use">In use</span></b><span>Ride 001 v1 key frames with the mascot as character reference</span></a></li>
