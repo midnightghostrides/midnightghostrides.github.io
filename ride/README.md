@@ -34,6 +34,15 @@ To swap in new art or sound, drop the file into `/assets` and add its name to `a
 
 To test the code-only fallback, open the game with `?noassets`.
 
+## Leaderboard
+
+- **Name:** the game asks for a rider name once per browser session. A session cookie remembers that it has asked, and the last name used is pre-filled from `localStorage`.
+- **Changing the name:** the 👤 button changes it between rides.
+- **Scores:** each finished run is sent to `https://midnight-ghost.vercel.app/api/scores`. That is a Vercel function that keeps the best score per player in a private Vercel Blob store.
+- **Board:** the TOP 10 shows on the game-over screen, and the top 3 show on the start screen.
+- **Checks:** the API rejects names that are not 2–12 letters, numbers or `_-.`, and scores that could not be reached in the time the run lasted.
+- **Turning it off:** open the game with `?noboard`.
+
 ## Tuning
 
 All tuning constants are at the top of the script: `GRAVITY`, `JUMP_FORCE`, `START_SPEED`, `MAX_SPEED`, `SPEED_STEP`, `SPAWN_MIN`, `SPAWN_MAX` and others.
