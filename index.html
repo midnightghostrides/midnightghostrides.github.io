@@ -115,7 +115,7 @@
   .tag.ready { color:var(--moon); border:1px solid var(--moon); }
   .labshot { margin:28px 0 8px; } .labshot img, .labshot video { width:100%; max-width:760px; display:block; border-radius:14px; border:1px solid rgba(157,140,255,.35); } .labrow { display:grid; grid-template-columns:minmax(0,0.42fr) minmax(0,1fr); gap:18px; align-items:start; max-width:760px; } .labrow .labshot { margin:0; } @media (max-width:600px){ .labrow { grid-template-columns:1fr 1.6fr; gap:10px; } }
   .labshot figcaption { margin-top:8px; font-size:12px; opacity:.7; }
-  .evo { margin:44px 0 8px; max-width:760px; } .evo h3 { margin:0 0 6px; font-size:20px; } .evo > p { opacity:.8; margin:0 0 16px; } .evo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px; } .evo-grid figure { margin:0; } .evo-grid img, .evo-grid video { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; border-radius:10px; border:1px solid rgba(157,140,255,.3); } .evo-grid figcaption { margin-top:6px; font-size:12px; line-height:1.4; opacity:.8; } .evo-grid figcaption b { display:block; opacity:1; color:#f2dfa4; font-weight:600; } .evo .note { font-size:12px; opacity:.65; margin-top:14px; } @media (max-width:600px){ .evo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } }
+  .ride-h { margin:44px 0 0; font-size:20px; max-width:760px; } .evo { margin:44px 0 8px; max-width:760px; } .evo h3 { margin:0 0 6px; font-size:20px; } .evo > p { opacity:.8; margin:0 0 16px; } .evo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:18px; } .evo-grid figure { margin:0; } .evo-grid img, .evo-grid video { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; border-radius:10px; border:1px solid rgba(157,140,255,.3); } .evo-grid figcaption { margin-top:6px; font-size:12px; line-height:1.4; opacity:.8; } .evo-grid figcaption b { display:block; opacity:1; color:#f2dfa4; font-weight:600; } .evo .note { font-size:12px; opacity:.65; margin-top:14px; } @media (max-width:600px){ .evo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } }
   .oss { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); border-top:1px solid var(--edge); border-left:1px solid var(--edge); }
   .oss li > * { display:flex; flex-direction:column; gap:6px; height:100%; padding:18px 20px; border-right:1px solid var(--edge); border-bottom:1px solid var(--edge); background:rgba(18,16,42,.84); transition:background .35s; }
   .oss li > a:hover { background:rgba(107,95,214,.16); }
@@ -276,12 +276,7 @@
         <h2 class="rise">The generators <em>in the toolkit.</em></h2>
         <p class="lede rise">For intros, b-roll, stills and voice. The first full set is done: Ride 001, made end to end by the AI agent. It was rebuilt in a second pass as a full 3D render: key frames came from Nano Banana 3, with the channel mascot as the character reference, a detailed bike, soft shadows and volumetric light. Kling 4.0 animated them, and ElevenLabs scored them with original music and night street sound.</p>
       </div>
-      <figure class="labshot rise"><video src="assets/ride-001-reel.mp4" poster="assets/ride-001-reel.jpg" autoplay muted loop playsinline controls aria-label="Ride 001 reel in 3D: the mascot waits under a clock tower at midnight, rides a lamp-lit cobblestone street, crosses a stone bridge and rides up a hill toward a full moon"></video><figcaption class="mono">Ride 001 · 3D reel · 18 s · sound on 🔊 · Nano Banana 3 key frames, Kling 4.0 motion, ElevenLabs music and night sounds</figcaption></figure>
-      <div class="labrow rise">
-        <figure class="labshot tall"><video src="assets/ride-001-short.mp4" poster="assets/ride-001-short.jpg" autoplay muted loop playsinline controls aria-label="Vertical short: the ghost rides toward the camera down a lantern-lit lane"></video><figcaption class="mono">Shorts · 9:16</figcaption></figure>
-        <figure class="labshot"><video src="assets/ride-001-ride.mp4" poster="assets/ride-001-ride.jpg" autoplay muted loop playsinline controls aria-label="Side tracking shot: the ghost pedals a detailed lilac bicycle along a wet cobblestone street"></video><figcaption class="mono">B-roll · the ride</figcaption></figure>
-      </div>
-      <div class="evo rise">
+      <div class="evo rise" style="margin-top:28px">
         <h3>🌗 How Ride 001 evolved: from a flat logo to a 3D ride</h3>
         <p>The first version kept the logo flat: a tube-drawn bike with no spokes, pedals or chain, and a ghost floating beside it. The brief was rewritten, every shot regenerated in four variants, the best picked by frame review, and only then animated.</p>
         <figure class="labshot"><video src="assets/evolution/before-after.mp4" poster="assets/evolution/before-after.jpg" autoplay muted loop playsinline aria-label="Before and after: the flat 2D ghost on a tube-drawn bike, next to the 3D ghost seated on a detailed lilac bicycle with soft shadows"></video><figcaption class="mono">Before · after · the same street shot in v1 and v2</figcaption></figure>
@@ -294,6 +289,12 @@
           <figure><video src="assets/evolution/6-v2-motion.mp4" poster="assets/evolution/6-v2-motion.jpg" autoplay muted loop playsinline aria-label="Stage 6: the ghost pedals along a wet cobblestone street"></video><figcaption class="mono"><b>6 · v2 motion</b>Kling 4.0: pedalling, spinning spokes, moving shadows</figcaption></figure>
         </div>
         <p class="note">28 key frames and 5 clips for one 18-second reel.</p>
+      </div>
+      <h3 class="ride-h rise">🎬 The result: Ride 001 in 3D</h3>
+      <figure class="labshot rise"><video src="assets/ride-001-reel.mp4" poster="assets/ride-001-reel.jpg" autoplay muted loop playsinline controls aria-label="Ride 001 reel in 3D: the mascot waits under a clock tower at midnight, rides a lamp-lit cobblestone street, crosses a stone bridge and rides up a hill toward a full moon"></video><figcaption class="mono">Ride 001 · 3D reel · 18 s · sound on 🔊 · Nano Banana 3 key frames, Kling 4.0 motion, ElevenLabs music and night sounds</figcaption></figure>
+      <div class="labrow rise">
+        <figure class="labshot tall"><video src="assets/ride-001-short.mp4" poster="assets/ride-001-short.jpg" autoplay muted loop playsinline controls aria-label="Vertical short: the ghost rides toward the camera down a lantern-lit lane"></video><figcaption class="mono">Shorts · 9:16</figcaption></figure>
+        <figure class="labshot"><video src="assets/ride-001-ride.mp4" poster="assets/ride-001-ride.jpg" autoplay muted loop playsinline controls aria-label="Side tracking shot: the ghost pedals a detailed lilac bicycle along a wet cobblestone street"></video><figcaption class="mono">B-roll · the ride</figcaption></figure>
       </div>
       <ul class="oss rise">
         <li><a href="https://higgsfield.ai"><b>Higgsfield <span class="tag use">In use</span></b><span>Ride 001 v1 key frames with the mascot as character reference</span></a></li>
