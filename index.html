@@ -107,6 +107,11 @@
   .body p { color:var(--mute); font-size:15px; flex:1; }
   .meta { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:8px; }
   .live { height:20px; }
+  .gameframe { position:relative; margin-top:26px; max-width:1000px; aspect-ratio:16/9; border:1px solid #00f0ff; border-radius:14px; overflow:hidden; background:#0a0e27; box-shadow:0 0 40px rgba(0,240,255,.15); }
+  .gameframe iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+  .gamekeys { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:14px; font:500 12px var(--code); color:var(--mute); letter-spacing:.04em; }
+  .gamecta { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  @media (max-width:700px){ .gameframe { aspect-ratio:4/5; } }
   .chip { font:500 11px var(--code); letter-spacing:.06em; color:var(--mute); border:1px solid var(--edge); padding:4px 9px; transition:color .3s, border-color .3s; }
   .chip:hover { color:var(--ghost); border-color:var(--lilac); }
   .tag { font:500 10px var(--code); letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:999px; }
@@ -159,7 +164,7 @@
     Midnight Ghost <small>AI · BRAND · VIDEO</small>
   </a>
   <nav class="links" aria-label="Primary">
-    <a href="#ask">Ask</a><a href="#families">Work</a><a href="#social">Social</a><a href="#proof">Numbers</a><a href="#lab">AI lab</a><a href="#activity">GitHub</a>
+    <a href="#ask">Ask</a><a href="#families">Work</a><a href="#play">Play</a><a href="#social">Social</a><a href="#proof">Numbers</a><a href="#lab">AI lab</a><a href="#activity">GitHub</a>
   </nav>
   <a class="btn" href="https://midnight-ghost.vercel.app/#contact">Get in touch</a>
 </header>
@@ -196,6 +201,7 @@
       </div>
       <ul class="list">
         <li><a href="#brand">Midnight Ghost <small>4 pieces</small></a></li>
+        <li><a href="#play">Play the game <small>1 game</small></a></li>
         <li><a href="#social">Social media <small>4 channels</small></a></li>
         <li><a href="#clients">Client work <small>1 site · 2 views</small></a></li>
         <li><a href="#video">Video &amp; AI creative <small>9 assets</small></a></li>
@@ -227,6 +233,19 @@
         <article class="card rise"><a class="shot" href="https://www.youtube.com/@midnightghostrides"><img src="cards/youtube-en.jpg" alt="Midnight Ghost YouTube banner" loading="lazy"></a><div class="body"><h3><a href="https://www.youtube.com/@midnightghostrides">Midnight Ghost</a></h3><p>YouTube, English. Night rides from A to B: banner, avatar, watermark, keywords and upload defaults set.</p><div class="meta"><a class="chip" href="https://www.youtube.com/@midnightghostrides">@midnightghostrides</a></div></div></article>
         <article class="card rise"><a class="shot" href="https://www.youtube.com/@fantomedeminuitvelo"><img src="cards/youtube-fr.jpg" alt="Fantôme de Minuit YouTube banner" loading="lazy"></a><div class="body"><h3><a href="https://www.youtube.com/@fantomedeminuitvelo">Fantôme de Minuit</a></h3><p>YouTube, français. The French twin channel, cross-linked with the English one.</p><div class="meta"><a class="chip" href="https://www.youtube.com/@fantomedeminuitvelo">@fantomedeminuitvelo</a></div></div></article>
       </div>
+    </div>
+  </section>
+
+  <section class="fam" id="play" data-scene="4">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono kick rise">Play · Midnight Ghost Ride</p>
+        <h2 class="rise">An endless night ride, <em>playable here.</em></h2>
+        <p class="lede rise">Built end to end with an AI agent: one HTML file, art and synth sound drawn in code, no libraries. Jump the barriers, duck the bats and drones. Rooftop billboards carry demo sponsor slots. Every 500 points: ghost mode.</p>
+      </div>
+      <div class="gameframe rise"><iframe src="ride/" title="Midnight Ghost Ride, playable game" loading="lazy" allow="autoplay; fullscreen"></iframe></div>
+      <div class="gamekeys"><span>SPACE / ↑ jump</span><span>↓ duck</span><span>M mute</span><span>phone: tap jump · swipe down duck</span></div>
+      <div class="gamecta"><a class="btn" href="ride/">Play full screen</a><a class="ghostlink" href="https://midnight-ghost.vercel.app/ride/">Also on Vercel</a></div>
     </div>
   </section>
 
